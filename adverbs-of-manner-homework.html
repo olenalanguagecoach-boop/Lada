@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summit &amp; Pines – Adverbs of Manner Homework</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--tx:#1c2b3a;--ac:#1f6f8b;--ok:#2e8b57;--bad:#c0392b;--bd:#cfd9e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a22;--card:#1b2631;--tx:#e8eef3;--ac:#5bb5d1;--ok:#5fc48a;--bad:#ef7b6e;--bd:#33424f}}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+header{background:var(--ac);color:#fff;padding:14px 18px 0}header h1{margin:0;font-size:1.15rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+h2{margin:0 0 4px;font-size:1.1rem}.n{margin:0 0 12px;opacity:.8}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.bank span{border:1px solid var(--ac);color:var(--ac);border-radius:16px;padding:2px 10px;font-size:.9rem}
+.it{margin:10px 0;padding:8px;border-radius:8px;border:1px solid transparent}.it.ok{border-color:var(--ok)}.it.bad{border-color:var(--bad)}
+input{font:inherit;border:0;border-bottom:2px solid var(--ac);background:transparent;color:var(--tx);width:9em;margin:0 4px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:6px 12px;margin:4px 6px 0 0}
+.opt.sel{background:var(--ac);color:#fff}.bar{margin-top:14px}#sc{font-weight:600;margin-left:6px}
+.fc{min-height:160px;border:2px solid var(--ac);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;cursor:pointer}.gr{align-items:flex-start;text-align:left;cursor:default;line-height:1.6}.gt{font-weight:700;color:var(--ac)}.w{font-size:1.6rem;font-weight:700}.ex{font-style:italic}.uk{font-size:1.3rem;font-weight:600}
+nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--ac)}
+</style></head><body>
+<header><svg viewBox="0 0 300 40" width="100%" height="40" aria-hidden="true"><path d="M0 40 L50 12 L80 28 L130 4 L180 30 L220 14 L300 40Z" fill="#fff" opacity=".85"/></svg>
+<h1>Summit &amp; Pines Resort</h1><p>Homework: adverbs of manner – winter-season launch</p></header>
+<main><div class="card" id="app"></div>
+<nav><button onclick="go(-1)">← Back</button><div class="dots" id="dots"></div><button onclick="go(1)">Next →</button></nav></main>
+<script>
+const P=[
+{h:'Flashcards',n:'',t:'cards'},
+{h:'1. Launch vocabulary',n:'Complete each sentence with a word or phrase from the box.',t:'gap',bank:['snow cannon','snowmaking','understaffed','soft launch','season pass','ski patrol'],items:[
+{q:'We held a ___ for season-pass holders before the official opening.',a:['soft launch']},
+{q:'Thanks to ___, we had enough snow on the main slope by 1 December.',a:['snowmaking']},
+{q:'Each ___ can cover a wide area of the lower slope overnight.',a:['snow cannon']},
+{q:'Our ___ checked every run before the lifts opened.',a:['ski patrol']},
+{q:'Guests with a ___ skip the queue at the ticket office.',a:['season pass']},
+{q:'The rental shop was ___ on Saturday, so waiting times were long.',a:['understaffed']}]},
+{h:'Grammar note',n:'',t:'gram'},
+{h:'2. Adjective or adverb?',n:'Choose the correct word.',t:'mc',items:[
+{q:'The new chairlift runs ___.',o:['smooth','smoothly'],a:1},
+{q:'The snow looks ___ after the grooming.',o:['perfect','perfectly'],a:0},
+{q:'The team worked ___ to finish before opening day.',o:['hard','hardly'],a:0},
+{q:'We had ___ any time to rest before the launch.',o:['hard','hardly'],a:1},
+{q:'She answered the guest’s complaint ___.',o:['polite','politely'],a:1},
+{q:'The instructors are ___ trained.',o:['thorough','thoroughly'],a:1},
+{q:'The new snow groomer moves surprisingly ___.',o:['fast','fastly'],a:0},
+{q:'We need a ___ reply to this guest’s complaint.',o:['prompt','promptly'],a:0},
+{q:'The manager apologised ___ to the guests.',o:['sincere','sincerely'],a:1}]},
+{h:'3. Linking verbs and handle',n:'Choose the correct word. After look, seem, sound, feel we use an adjective. After action verbs (handle, look at) we use an adverb.',t:'mc',items:[
+{q:'The slopes look ___ after the night grooming.',o:['perfect','perfectly'],a:0},
+{q:'She handled the guest’s complaint very ___.',o:['professional','professionally'],a:1},
+{q:'The new snow groomer sounds ___.',o:['quiet','quietly'],a:0},
+{q:'The team seemed ___ before the opening ceremony.',o:['nervous','nervously'],a:0},
+{q:'The guide looked ___ at the sky before the tour.',o:['careful','carefully'],a:1},
+{q:'We handled the shuttle delay ___.',o:['calm','calmly'],a:1}]}
+];
+const C=[['soft launch','м’який запуск','We held a soft launch for season-pass holders.'],['snowmaking','виробництво штучного снігу','Snowmaking worked reliably all weekend.'],['snow cannon','снігова гармата','Each snow cannon covers a wide area overnight.'],['to groom a slope','готувати трасу (ратракувати)','The slopes were groomed perfectly.'],['ski patrol','лижний патруль','The ski patrol checked every run carefully.'],['season pass','сезонний абонемент','Guests with a season pass skip the queue.'],['understaffed','з нестачею персоналу','The rental shop was understaffed on Saturday.'],['on schedule','за графіком','The lifts opened on schedule.'],['to run smoothly','працювати без збоїв','The new chairlift ran smoothly all weekend.'],['to handle','впоратися з, опрацювати (ситуацію)','She handled the complaint professionally.'],['promptly','оперативно','We responded promptly to every complaint.'],['thoroughly','ретельно','The instructors are thoroughly trained.'],['sincerely','щиро','We apologised sincerely to the guests.'],['reliably','надійно','The snow cannons worked reliably.'],['hard / hardly','старанно / ледве, майже не','The team worked hard. We hardly had time to rest.'],['late / lately','пізно / останнім часом','The shuttle arrived late. We’ve had many reviews lately.'],['warmly','тепло, привітно','Staff greeted guests warmly.']];
+let cur=0,ci=0,fl=false;
+function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+P.forEach(p=>{if(p.bank)p.bank=shuf(p.bank)});
+const app=document.getElementById('app');
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const G=[['1. Forming adverbs','In most cases, we add <b>-ly</b> to the adjective to form the adverb (e.g. careful → carefully).<br>If an adjective ends in <b>-ll</b>, we add <b>-y</b> (e.g. full → fully).<br>If an adjective ends in <b>-y</b>, the -y changes to -i (e.g. happy → happily).<br>In some cases other changes are needed: fantastic → fantastically, remarkable → remarkably, true → truly.'],['2. Adjectives that end in -ly','Some adjectives have <b>-ly</b> endings (e.g. friendly, lively, lonely, silly). We cannot add -ly to make these into adverbs. Instead we use <b>in a … way / manner / fashion</b>:<br><i>He smiled in a friendly way.</i>'],['3. Same form as the adjective','Some adverbs have the same form as adjectives (e.g. fast, hard, straight, far, early):<br><i>He works hard.</i> (adverb)<br><i>He’s a hard worker.</i> (adjective)'],['4. Two forms, different meanings','Some adverbs have two forms with different meanings:<br><i>I worked hard all morning.</i><br><i>He has hardly changed at all.</i> (almost not)<br><i>The bus came ten minutes late.</i><br><i>I’ve been feeling ill lately.</i> (recently)']];
+let gi=0;
+function gf(d){gi=(gi+d+G.length)%G.length;drawGram()}
+function drawGram(){const g=G[gi];app.innerHTML='<h2>Grammar note: adverbs of manner</h2><p class="n">Read the cards before you continue. ('+(gi+1)+' / '+G.length+')</p><div class="fc gr"><div class="gt">'+g[0]+'</div><div>'+g[1]+'</div></div><div class="bar"><button onclick="gf(-1)">← Prev</button><button onclick="gf(1)">Next →</button></div>';document.getElementById('dots').innerHTML=P.map((_,i)=>'<i class="'+(i==cur?'on':'')+'"></i>').join('')}
+function fc(d){ci=(ci+d+C.length)%C.length;fl=false;drawCards()}
+function drawCards(){const c=C[ci];let h='<h2>Flashcards</h2><p class="n">Tap the card to flip it. Tap 🔊 to listen. ('+(ci+1)+' / '+C.length+')</p><div class="fc" onclick="fl=!fl;drawCards()">';
+h+=fl?'<div class="uk">'+c[1]+'</div><div class="ex">'+c[2]+'</div><button onclick="event.stopPropagation();say(C[ci][2])">🔊 Example</button>':'<div class="w">'+c[0]+'</div><button onclick="event.stopPropagation();say(C[ci][0].replace(\' / \',\', \'))">🔊 Listen</button>';
+h+='</div><div class="bar"><button onclick="fc(-1)">← Prev</button><button onclick="fc(1)">Next →</button><button onclick="ci=Math.floor(Math.random()*C.length);fl=false;drawCards()">Random</button></div>';
+app.innerHTML=h;document.getElementById('dots').innerHTML=P.map((_,i)=>'<i class="'+(i==cur?'on':'')+'"></i>').join('')}
+function draw(){const p=P[cur];if(p.t=='cards'){drawCards();return}if(p.t=='gram'){drawGram();return}let h='<h2>'+p.h+'</h2><p class="n">'+p.n+'</p>';
+if(p.t=='gap'){h+='<div class="bank">'+p.bank.map(w=>'<span>'+w+'</span>').join('')+'</div>';
+p.items.forEach((it,i)=>{const s=it.q.split('___');h+='<div class="it" id="i'+i+'">'+(i+1)+'. '+s[0]+'<input id="in'+i+'" autocomplete="off" autocapitalize="off" value="'+(it.v||'')+'" oninput="P[cur].items['+i+'].v=this.value">'+s[1]+'</div>'})}
+else p.items.forEach((it,i)=>{h+='<div class="it" id="i'+i+'">'+(it.q?'<div>'+(i+1)+'. '+it.q+'</div>':'<div>'+(i+1)+'.</div>')+it.o.map((o,k)=>'<button class="opt'+(it.s===k?' sel':'')+'" onclick="pick('+i+','+k+')">'+o+'</button>').join('')+'</div>'});
+h+='<div class="bar"><button onclick="check()">Check</button><button onclick="reveal()">Reveal</button><button onclick="reset()">Reset</button><span id="sc"></span></div>';
+app.innerHTML=h;document.getElementById('dots').innerHTML=P.map((_,i)=>'<i class="'+(i==cur?'on':'')+'"></i>').join('')}
+function pick(i,k){P[cur].items[i].s=k;draw()}
+function check(){const p=P[cur];let n=0;p.items.forEach((it,i)=>{let ok;
+if(p.t=='gap'){ok=p.items[i].a.includes((it.v||'').trim().toLowerCase())}else ok=it.s===it.a;
+if(ok)n++;const e=document.getElementById('i'+i);e.className='it '+(ok?'ok':'bad')});
+document.getElementById('sc').textContent='Score: '+n+' / '+p.items.length}
+function reveal(){const p=P[cur];p.items.forEach(it=>{if(p.t=='gap')it.v=it.a[0];else it.s=it.a});draw();check()}
+function reset(){P[cur].items.forEach(it=>{it.v='';it.s=null});draw()}
+function go(d){cur=Math.max(0,Math.min(P.length-1,cur+d));draw()}
+draw();
+</script></body></html>
