@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summit &amp; Pines – Opening Day Homework</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--tx:#1c2b3a;--ac:#1f6f8b;--ok:#2e8b57;--bad:#c0392b;--bd:#cfd9e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a22;--card:#1b2631;--tx:#e8eef3;--ac:#5bb5d1;--ok:#3f9d6a;--bad:#d9594a;--bd:#33424f}}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+header{background:var(--ac);color:#fff;padding:14px 18px 0}header h1{margin:0;font-size:1.15rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:680px;margin:0 auto;padding:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+h2{margin:0 0 4px;font-size:1.1rem}.n{margin:0 0 12px;opacity:.8}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.bank span{border:1px solid var(--ac);color:var(--ac);border-radius:16px;padding:2px 10px;font-size:.9rem}
+.it{margin:10px 0;padding:8px;border-radius:8px;border:1px solid transparent}.it.ok{border-color:var(--ok)}.it.bad{border-color:var(--bad)}
+input{font:inherit;border:0;border-bottom:2px solid var(--ac);background:transparent;color:var(--tx);width:8.5em;margin:0 4px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:6px 12px;margin:4px 6px 0 0}
+.bar{margin-top:14px}#sc{display:block;margin-top:8px;font-weight:600}
+.fc{min-height:170px;border:2px solid var(--ac);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;cursor:pointer}.w{font-size:1.6rem;font-weight:700}.ex{font-style:italic}.uk{font-size:1.3rem;font-weight:600}
+.txt p{margin:0 0 10px}.tk{cursor:pointer;border-radius:4px;padding:0 1px}.tk.sel{background:rgba(31,111,139,.3)}.tk.ok{background:var(--ok);color:#fff}.tk.bad{background:var(--bad);color:#fff}.tk.neu{background:#e0a800;color:#000}.tk.miss{outline:2px dashed var(--bad)}
+.vid{position:relative;padding-top:56.25%;margin:12px 0}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--ac)}
+</style></head><body>
+<header><svg viewBox="0 0 300 40" width="100%" height="40" aria-hidden="true"><path d="M0 40 L50 12 L80 28 L130 4 L180 30 L220 14 L300 40Z" fill="#fff" opacity=".85"/></svg>
+<h1>Summit &amp; Pines Resort</h1><p>Homework: Opening Day – vocabulary and adverbs</p></header>
+<main><div class="card" id="app"></div>
+<nav><button onclick="go(-1)">← Back</button><div class="dots" id="dots"></div><button onclick="go(1)">Next →</button></nav></main>
+<script>
+const C=[['kick off','розпочинати (сезон, захід)','Summit & Pines will kick off the winter season on 5 December.'],
+['underway','у розпалі, вже розпочатий','The ski season is officially underway.'],
+['perk','бонус, додаткова перевага','Free parking is a great opening-day perk.'],
+['terrain','траси, територія для катання','We hope to open more terrain next week.'],
+['stoked (informal)','у захваті, дуже радий','Our guests were stoked to be back on the mountain.'],
+['first-timer','новачок, той, хто робить щось уперше','The ski school has a special lesson for every first-timer.'],
+['brand new','цілком новий, новісінький','We have a brand new snowmaking system.'],
+['hit the slopes (informal)','вирушити на траси','Beginners can hit the slopes after a short lesson.'],
+['ability to pay','платоспроможність, здатність заплатити','Our packages are flexible and take every guest’s ability to pay into account.'],
+['it got me (informal)','мене вразило, здивувало','It really got me how late they showed up.'],
+['to head up','підніматися, їхати вгору (в гори)','Please check the weather before you head up the canyon.'],
+['take steps','вживати заходів (steps have been taken — заходи вжито)','Steps have been taken to prepare the slopes for the new season.'],
+['in + season','восени, влітку, взимку, навесні (пори року з in)','We start preparing the slopes in autumn and open in winter.','in autumn, in summer, in winter, in spring']];
+const C2=[['fur coat','хутряне пальто, шуба','Some guests wear a fur coat to the winter gala dinner at the lodge.'],
+['social survey','соціологічне опитування','We ran a social survey to find out why families choose Summit & Pines.'],
+['back then','тоді, у той час','Back then, we had only two lifts and one small café.'],
+['swan','лебідь','Every summer a swan lives on the lake near our hotel.'],
+['cartoon','мультфільм; карикатура','We made a short cartoon to explain the ski rules to children.'],
+['find your tribe','знайти своїх людей, однодумців','Our new community app helps snowboarders find their tribe.']];
+const TXT=['Whether you ski, you snowboard, or you just, you know, love to take in the snowy view, today is a big one for Utah.','Ski season, it’s officially underway in Big Cottonwood Canyon.','Yeah, winter is starting to look a lot more like winter in Utah. Fresh powder is falling, more snow is on the way, and today, Solitude kicked off ski season.','So, for plenty of skiers and snowboarders, this is the day. This is the day they’ve been waiting for. KSL’s Mattie Vulmer was there as the lift started turning on opening morning.','Skiers are finally back on the mountain.','And with a lot of snow in the forecast, Solitude says they hope this is a strong start to the season. You could switch it up.','It’s opening day in the Wasatch. I wasn’t going to miss it for anything.','Solitude opened up a day early. Super stoked to be out here. The snow’s fallen. Gosh, it couldn’t be more beautiful.','The lifts are going and skiers are back on the slopes at Solitude. The resort is kicking off its 69th season with well over a foot of fresh snow from our recent storms.','We have a brand new snowmaking system that should help our opening become even better. It’s been a little warm, but it looks like the temps are going to stay cold for the next few weeks. So, that should really help us get more terrain open ASAP.','Today, the Link chairlift opened at 9:00 a.m. And even first-timers are getting to hit the slopes.','By 11:00, she’ll be back to class. I just want her to have the first-time experience here.','There are also some opening-day perks, including free parking through December 17th and $29 lift tickets available at the window today and tomorrow.','And before you head up the canyon, make sure you check out both weather and road conditions before you go in Big Cottonwood Canyon.','And I’m Mattie Vulmer, KSL News.'];
+const T=new Set(['officially']);
+const N=new Set(['finally','early','really','super','well','just','also','even','today','tomorrow','back','here','out','up','more','asap','underway','so','lot']);
+const P=[{h:'Flashcards',t:'cards'},
+{h:'1. Vocabulary practice',n:'Complete each sentence with a word or phrase from the box.',t:'gap',bank:['kick off','underway','perk','terrain','stoked','first-timer','brand new','hit the slopes','head up','ability to pay','take steps','it got me'],items:[
+{q:'Summit & Pines will ___ the winter season on 5 December.',a:['kick off']},
+{q:'The ski season is officially ___, and the first guests are already on the slopes.',a:['underway']},
+{q:'Free parking for season-pass holders is a great opening-day ___.',a:['perk']},
+{q:'The snow cannons helped us open more ___ for guests.',a:['terrain']},
+{q:'Our guests were ___ to be back on the mountain after a long summer.',a:['stoked']},
+{q:'The ski school has a special group lesson for every ___.',a:['first-timer','first timer']},
+{q:'We installed a ___ snowmaking system this autumn.',a:['brand new','brand-new']},
+{q:'After a short lesson, beginners can ___ with their instructor.',a:['hit the slopes']},
+{q:'Please check the road conditions before you ___ the mountain.',a:['head up']},
+{q:'Our ticket packages are flexible and take every guest’s ___ into account.',a:['ability to pay']},
+{q:'We need to ___ to make the beginner slope safer for children.',a:['take steps']},
+{q:'___ how quickly the lift queue grew on opening day.',a:['it got me','it really got me']}]},
+{h:'2. Prepositions with seasons',t:'gap',n:'Complete each sentence with a preposition from the box. Some words are used more than once.',bank:['in','on','at','during','since','by','to'],items:[
+{q:'We start preparing the slopes ___ autumn.',a:['in']},
+{q:'Our rental shop hires extra staff ___ winter.',a:['in']},
+{q:'The snow cannons are tested ___ the end of autumn.',a:['at']},
+{q:'Many guests come back to hike ___ summer.',a:['in']},
+{q:'The first heavy snow fell ___ a cold November morning.',a:['on']},
+{q:'Free parking is available ___ the opening week.',a:['during']},
+{q:'We have been planning this campaign ___ last spring.',a:['since']},
+{q:'The new lift should be ready ___ the start of winter.',a:['by']},
+{q:'Summit & Pines is open from December ___ April.',a:['to','until','till']}]},
+{h:'3. Listening. Opening Day',t:'listen',n:'Read the news report. Then watch the video again.'},
+{h:'Flashcards 2',t:'cards',d:2},
+{h:'4. Vocabulary practice (set 2)',n:'Complete each sentence with a word or phrase from the box.',t:'gap',bank:['fur coat','social survey','back then','swan','cartoon','find your tribe'],items:[
+{q:'Some guests wear a ___ to the winter gala dinner at the lodge.',a:['fur coat']},
+{q:'We ran a ___ to find out why families choose Summit & Pines.',a:['social survey']},
+{q:'___, we had only two lifts and one small café.',a:['back then']},
+{q:'Every summer a ___ lives on the lake near our hotel.',a:['swan']},
+{q:'We created a short ___ to explain the ski rules to children.',a:['cartoon']},
+{q:'Our new community app helps snowboarders ___.',a:['find their tribe','find your tribe']}]}];
+let cur=0,ci=0,fl=false,sel=new Set(),tot=0;
+function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+P.forEach(p=>{if(p.bank)p.bank=shuf(p.bank)});
+const app=document.getElementById('app');
+function dots(){document.getElementById('dots').innerHTML=P.map((_,i)=>'<i class="'+(i==cur?'on':'')+'"></i>').join('')}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function dk(){return P[cur].d==2?C2:C}
+function fc(d){ci=(ci+d+dk().length)%dk().length;fl=false;drawCards()}
+function drawCards(){const D=dk(),c=D[ci];let h='<h2>Flashcards '+(P[cur].d||1)+'</h2><p class="n">Tap the card to flip it. Tap 🔊 to listen. ('+(ci+1)+' / '+D.length+')</p><div class="fc" onclick="fl=!fl;drawCards()">';
+h+=fl?'<div class="uk">'+c[1]+'</div><div class="ex">'+c[2]+'</div><button onclick="event.stopPropagation();say(dk()[ci][2])">🔊 Example</button>':'<div class="w">'+c[0]+'</div><button onclick="event.stopPropagation();say(dk()[ci][3]||dk()[ci][0].replace(\' (informal)\',\'\'))">🔊 Listen</button>';
+h+='</div><div class="bar"><button onclick="fc(-1)">← Prev</button><button onclick="fc(1)">Next →</button><button onclick="ci=Math.floor(Math.random()*dk().length);fl=false;drawCards()">Random</button></div>';app.innerHTML=h;dots()}
+function draw(){const p=P[cur];if(p.t=='listen'){app.innerHTML='<h2>'+p.h+'</h2><p class="n">'+p.n+'</p><div class="txt">'+TXT.map(x=>'<p>'+x+'</p>').join('')+'</div><div class="vid"><iframe src="https://www.youtube.com/embed/fmH6K8ZUGIg" title="Opening day news report" allowfullscreen loading="lazy"></iframe></div><p><a href="https://www.youtube.com/watch?v=fmH6K8ZUGIg" target="_blank" rel="noopener">Open the video on YouTube</a></p>';dots();return}if(p.t=='cards'){drawCards();return}
+let h='<h2>'+p.h+'</h2><p class="n">'+p.n+'</p>';
+if(p.t=='gap'){h+='<div class="bank">'+p.bank.map(w=>'<span>'+w+'</span>').join('')+'</div>';
+p.items.forEach((it,i)=>{const s=it.q.split('___');h+='<div class="it" id="i'+i+'">'+(i+1)+'. '+s[0]+'<input id="in'+i+'" autocomplete="off" autocapitalize="off" value="'+(it.v||'')+'" oninput="P[cur].items['+i+'].v=this.value">'+s[1]+'</div>'})}
+else{tot=0;let id=0;h+='<div class="txt">'+TXT.map(par=>'<p>'+par.split(' ').map(w=>{const c=w.toLowerCase().replace(/[^a-z]/g,'');if(T.has(c))tot++;const k=id++;return '<span class="tk'+(sel.has(k)?' sel':'')+'" data-k="'+k+'" data-c="'+c+'" onclick="tg(this)">'+w+'</span>'}).join(' ')+'</p>').join('')+'</div>'}
+h+='<div class="bar"><button onclick="check()">Check</button>'+(p.t=='click'?'':'<button onclick="reveal()">Reveal</button>')+'<button onclick="reset()">Reset</button><span id="sc"></span></div>';app.innerHTML=h;dots()}
+function tg(e){const k=+e.dataset.k;if(sel.has(k)){sel.delete(k);e.className='tk'}else{sel.add(k);e.className='tk sel'}}
+function check(){const p=P[cur];
+if(p.t=='gap'){let n=0;p.items.forEach((it,i)=>{const v=(it.v||'').trim().toLowerCase().replace(/\s+/g,' ');const ok=it.a.includes(v);if(ok)n++;document.getElementById('i'+i).className='it '+(ok?'ok':'bad')});document.getElementById('sc').textContent='Score: '+n+' / '+p.items.length;return}
+let f=0,b=0,z=0;document.querySelectorAll('.tk').forEach(e=>{const c=e.dataset.c,s=sel.has(+e.dataset.k);let cl='tk';
+if(s){if(T.has(c)){cl+=' ok';f++}else{cl+=' bad';b++}}e.className=cl});
+document.getElementById('sc').textContent='Found '+f+' of '+tot+' adverbs of manner. Wrong clicks: '+b+'.'}
+function reveal(){const p=P[cur];if(p.t=='gap'){p.items.forEach(it=>it.v=it.a[0]);draw();check()}else{sel=new Set();document.querySelectorAll('.tk').forEach(e=>{if(T.has(e.dataset.c))sel.add(+e.dataset.k)});check()}}
+function reset(){const p=P[cur];if(p.t=='gap')p.items.forEach(it=>it.v='');else sel=new Set();draw()}
+function go(d){ci=0;fl=false;cur=Math.max(0,Math.min(P.length-1,cur+d));draw()}
+draw();
+</script></body></html>
