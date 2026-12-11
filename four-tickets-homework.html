@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selling the Winter 4-Pack</title>
+<style>
+:root{--pine:#1d4466;--ink:#1b2a38;--snow:#f2f7fb;--ice:#d9e8f4;--sun:#6fa8d6;--ok:#2e8b57;--bad:#c0392b;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--snow);color:var(--ink);line-height:1.5}
+header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='white' stroke-opacity='0.13' stroke-linecap='round' stroke-width='1.4'%3E%3Cg transform='translate%2825 30%29'%3E%3Cpath d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/%3E%3C/g%3E%3Cg transform='translate%2895 18%29 scale%28.7%29'%3E%3Cpath d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/%3E%3C/g%3E%3Cg transform='translate%2870 85%29'%3E%3Cpath d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/%3E%3C/g%3E%3Cg transform='translate%28122 112%29 scale%28.6%29'%3E%3Cpath d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/%3E%3C/g%3E%3Cg transform='translate%2818 118%29 scale%28.8%29'%3E%3Cpath d='M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#16365a 0%,#2a5f8a 100%);color:#fff;text-align:center;padding:18px 12px 0}
+header h1{margin:0;font-size:1.5rem;font-weight:700}
+header p{margin:2px 0 0;font-family:system-ui,sans-serif;font-size:.85rem;opacity:.85}
+header svg{display:block;width:100%;height:70px;margin-top:6px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.page{display:none}.page.on{display:block}
+h2{font-size:1.25rem;margin:.2em 0 .3em}
+.hint{font-family:system-ui,sans-serif;font-size:.9rem;color:#4b5d5b;margin:0 0 14px}
+button{font-family:system-ui,sans-serif;font-size:.95rem;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--pine);color:#fff}
+button.alt{background:var(--ice);color:var(--ink)}
+button:focus-visible,.fc:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dots{display:flex;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ice);padding:0;border:2px solid var(--pine)}
+.dot.on{background:var(--pine)}
+/* flashcards */
+.stats{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.9rem;margin-bottom:8px}
+.bar{height:6px;background:var(--ice);border-radius:3px;margin-bottom:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.scene{perspective:1000px}
+.fc{position:relative;height:280px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:2px solid var(--pine);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.back{transform:rotateY(180deg);background:#f1f8ff;border-color:var(--sun)}
+.word{font-size:1.9rem;font-weight:700;color:var(--pine)}
+.tap{font-family:system-ui,sans-serif;font-size:.8rem;color:#6a7c7a;margin-top:12px}
+.def{font-size:1.05rem;margin:0 0 10px}
+.ex{font-style:italic;font-size:1rem;color:#44524f;margin:0}
+.ipa{font-family:system-ui,sans-serif;font-size:.95rem;color:#6a7c7a;margin-top:4px}
+.spk{position:absolute;top:10px;right:10px;background:var(--ice);color:var(--ink);padding:6px 10px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.got{background:var(--ok)}.learn{background:var(--sun);color:var(--ink)}
+.done{text-align:center;padding:30px 10px;background:var(--card);border-radius:14px;border:2px solid var(--ok)}
+/* exercises */
+.item{background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--ice);font-family:system-ui,sans-serif}
+.item.right{border-left-color:var(--ok)}.item.wrong{border-left-color:var(--bad)}
+input.gap{font-size:1rem;border:0;border-bottom:2px solid var(--pine);width:150px;padding:2px 4px;background:#eef5f6;text-align:center}
+.opts{display:flex;gap:8px;margin-top:8px}
+.opts button{background:var(--ice);color:var(--ink);min-width:64px}
+.opts button.sel{background:var(--pine);color:#fff}
+.fb{display:block;font-size:.85rem;margin-top:6px;min-height:1em}
+.right .fb{color:var(--ok)}.wrong .fb{color:var(--bad)}
+.score{font-family:system-ui,sans-serif;font-weight:700;margin-left:auto;align-self:center}
+</style>
+</head>
+<body>
+<header>
+<h1>Selling the Winter 4-Pack</h1>
+<p>Homework</p>
+<svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 50 L70 18 L120 44 L190 6 L260 46 L330 22 L400 48 L470 12 L540 42 L600 28 L600 70Z" fill="#f2f7fb"/><path d="M190 6 L172 22 L190 18 L205 24Z M470 12 L455 26 L470 22 L484 28Z" fill="#fff"/></svg>
+</header>
+<main>
+
+<section class="page on" id="p0">
+<h2>1. Flashcards</h2>
+<p class="hint">Say the phrase, then tap the card to see the definition and an example. Use 🔊 to hear it.</p>
+<div class="stats"><span id="cnt">Card 1 / 12</span><span id="tally">Got it: 0 · Still learning: 0</span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="scene"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card">
+<div class="face front"><button class="spk" id="spkF" aria-label="Listen">🔊</button><div class="word" id="fw"></div><div class="ipa" id="fi"></div><div class="tap">Tap to flip</div></div>
+<div class="face back"><button class="spk" id="spkB" aria-label="Listen to the example">🔊</button><p class="def" id="bd"></p><p class="ex" id="be"></p></div>
+</div></div>
+<div class="row"><button class="learn" id="bL">Still learning</button><button class="got" id="bG">Got it</button></div>
+<div class="row"><button class="alt" id="bP">Previous</button><button class="alt" id="bS">Shuffle</button><button class="alt" id="bN">Next</button></div>
+<div id="fin" class="done" style="display:none"></div>
+</section>
+
+<section class="page" id="p1">
+<h2>2. Adverbs of manner</h2>
+<p class="hint">Write the adverb form of the word in brackets.</p>
+<div id="ex1"></div>
+<div class="row"><button id="c1">Check</button><button class="alt" id="r1">Reveal</button><button class="alt" id="z1">Reset</button><span class="score" id="s1"></span></div>
+</section>
+
+<section class="page" id="p2">
+<h2>3. Prepositions: in, on, at</h2>
+<p class="hint">Choose the correct preposition.</p>
+<div id="ex2"></div>
+<div class="row"><button id="c2">Check</button><button class="alt" id="r2">Reveal</button><button class="alt" id="z2">Reset</button><span class="score" id="s2"></span></div>
+</section>
+
+<div class="nav"><button class="alt" id="pp">Back</button><div class="dots" id="dots"></div><button id="pn">Next</button></div>
+</main>
+
+<script>
+var CARDS=[
+["transferable","","can be given or passed to another person to use","The four-pack tickets are transferable, so guests can give them to friends."],
+["well received","","liked and responded to in a positive way by people","Our new family package was well received by local media."],
+["priced under","","costing less than a particular amount or product","The weekend pass is priced under a full season pass."],
+["win sb over","/wɪn ˈəʊvə/","to persuade someone to like or support you","A friendly welcome can win over first-time skiers."],
+["stepping stone","","a step that helps you move towards a bigger goal","A taster weekend is a stepping stone to a season pass."],
+["buddy","informal","a friend","Bring a buddy on Friday and get a free hot chocolate."],
+["at the end of the year","","in the last days of December, when the year finishes","At the end of the year, we send a thank-you email to all season-pass holders."],
+["on + day (on the first day)","","the preposition we use with days and dates","On the first day of the season, we offer free coffee at the base lodge."],
+["festive season","","the period around Christmas and New Year","During the festive season, Summit & Pines is fully booked."],
+["solidarity with","","support for a group of people, especially in a difficult time","The resort posted a message of solidarity with local mountain rescuers."],
+["warm-up","","gentle exercise or a short activity before the main one","Every ski lesson at Summit & Pines starts with a ten-minute warm-up."],
+["at a good price","","for a fair amount of money; not expensive for what you get","Families can get four tickets at a good price before Christmas."]
+];
+var deck=CARDS.map(function(c,i){return i}),pos=0,mark={};
+var $=function(i){return document.getElementById(i)};
+var fc=$("fc");
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+ var c=CARDS[deck[pos]];fc.classList.remove("flip");
+ $("fw").textContent=c[0];$("fi").textContent=c[1];$("bd").textContent=c[2];$("be").textContent=c[3];
+ $("cnt").textContent="Card "+(pos+1)+" / "+deck.length;
+ var g=0,l=0;for(var k in mark){mark[k]?g++:l++}
+ $("tally").textContent="Got it: "+g+" · Still learning: "+l;
+ $("bar").style.width=(g/CARDS.length*100)+"%";
+}
+function flip(){fc.classList.toggle("flip")}
+fc.onclick=flip;fc.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+$("spkF").onclick=function(e){e.stopPropagation();speak(CARDS[deck[pos]][0].replace("sb","somebody").replace("+ day","on a day"))};
+$("spkB").onclick=function(e){e.stopPropagation();speak(CARDS[deck[pos]][3])};
+function go(d){pos=(pos+d+deck.length)%deck.length;show()}
+$("bN").onclick=function(){go(1)};$("bP").onclick=function(){go(-1)};
+$("bS").onclick=function(){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}pos=0;show()};
+function rate(v){
+ mark[deck[pos]]=v;
+ var n=Object.keys(mark).length;
+ if(n===CARDS.length){finish();return}
+ var tries=deck.length;
+ do{pos=(pos+1)%deck.length;tries--}while(mark[deck[pos]]!==undefined&&tries>0);
+ show();
+}
+function finish(){
+ var l=deck.filter(function(i){return !mark[i]});
+ show();
+ var f=$("fin");f.style.display="block";
+ f.innerHTML="<h2>Round complete</h2><p>Got it: "+(CARDS.length-l.length)+" of "+CARDS.length+".</p>"+
+ (l.length?'<div class="row"><button id="rv">Review '+l.length+' still learning</button></div>':'')+
+ '<div class="row"><button class="alt" id="rs">Start again</button></div>';
+ if($("rv"))$("rv").onclick=function(){deck=l;mark={};pos=0;f.style.display="none";show()};
+ $("rs").onclick=function(){deck=CARDS.map(function(c,i){return i});mark={};pos=0;f.style.display="none";show()};
+}
+$("bG").onclick=function(){rate(true)};$("bL").onclick=function(){rate(false)};
+show();
+
+/* exercise 1 */
+var E1=[
+["The four-pack was "," received by guests.","good","well"],
+["A ticket holder can "," pass the ticket to a friend.","easy","easily"],
+["The resort representative spoke "," about turning visitors into season-pass holders.","confident","confidently"],
+["The host "," agreed with the idea.","enthusiastic","enthusiastically"],
+["The tickets are "," priced compared with other resorts.","competitive","competitively"],
+["Guests who book early often plan their trip ",".","careful","carefully"]
+];
+var h="";E1.forEach(function(q,i){h+='<div class="item" id="a'+i+'">'+(i+1)+'. '+q[0]+'<input class="gap" id="g'+i+'" autocomplete="off" autocapitalize="none" aria-label="Answer '+(i+1)+'"> ('+q[2]+')'+q[1]+'<span class="fb"></span></div>'});
+$("ex1").innerHTML=h;
+function chk1(reveal){
+ var s=0;E1.forEach(function(q,i){
+  var el=$("a"+i),inp=$("g"+i),ok=inp.value.trim().toLowerCase()===q[3];
+  if(reveal){inp.value=q[3];ok=true}else if(ok)s++;
+  if(!inp.value.trim()&&!reveal){el.className="item";return}
+  el.className="item "+(ok?"right":"wrong");
+  el.querySelector(".fb").textContent=ok?"✓ Correct":"✗ Try again";
+ });
+ $("s1").textContent=reveal?"":"Score: "+s+" / "+E1.length;
+}
+$("c1").onclick=function(){chk1(false)};$("r1").onclick=function(){chk1(true)};
+$("z1").onclick=function(){E1.forEach(function(q,i){$("g"+i).value="";$("a"+i).className="item";$("a"+i).querySelector(".fb").textContent=""});$("s1").textContent=""};
+
+/* exercise 2 */
+var E2=[
+["The festive season starts"," December.","in"],
+["We open the new lift"," the beginning of November.","at"],
+["We review ticket sales"," the middle of the season.","in"],
+["Guests can buy the four-pack"," a good price until Christmas.","at"],
+["Our first press conference is"," Monday.","on"],
+[""," the first day of the season, we offer free hot chocolate.","on"],
+["The winter campaign launches"," November.","in"],
+["We send a thank-you email"," the end of the year.","at"],
+["Kids can ski"," a special price during the festive season.","at"],
+["The new gondola opens"," 15 December.","on"]
+];
+var ans2={};h="";
+E2.forEach(function(q,i){h+='<div class="item" id="b'+i+'">'+(i+1)+'. '+q[0]+' ___ '+q[1]+'<div class="opts">'+["in","on","at"].map(function(o){return '<button data-i="'+i+'" data-o="'+o+'">'+o+'</button>'}).join("")+'</div><span class="fb"></span></div>'});
+$("ex2").innerHTML=h;
+$("ex2").onclick=function(e){var b=e.target;if(b.tagName!=="BUTTON")return;var i=b.dataset.i;ans2[i]=b.dataset.o;
+ [].forEach.call($("b"+i).querySelectorAll("button"),function(x){x.classList.toggle("sel",x===b)})};
+function chk2(reveal){
+ var s=0;E2.forEach(function(q,i){
+  var el=$("b"+i);
+  if(reveal){ans2[i]=q[2];[].forEach.call(el.querySelectorAll("button"),function(x){x.classList.toggle("sel",x.dataset.o===q[2])})}
+  if(!ans2[i]){return}
+  var ok=ans2[i]===q[2];if(ok)s++;
+  el.className="item "+(ok?"right":"wrong");
+  el.querySelector(".fb").textContent=ok?"✓ Correct":"✗ Try again";
+ });
+ $("s2").textContent=reveal?"":"Score: "+s+" / "+E2.length;
+}
+$("c2").onclick=function(){chk2(false)};$("r2").onclick=function(){chk2(true)};
+$("z2").onclick=function(){ans2={};E2.forEach(function(q,i){var el=$("b"+i);el.className="item";el.querySelector(".fb").textContent="";[].forEach.call(el.querySelectorAll("button"),function(x){x.classList.remove("sel")})});$("s2").textContent=""};
+
+/* page nav */
+var cur=0,N=3;
+var dots=$("dots");for(var i=0;i<N;i++){var d=document.createElement("button");d.className="dot";d.setAttribute("aria-label","Page "+(i+1));d.dataset.p=i;dots.appendChild(d)}
+function page(n){cur=Math.max(0,Math.min(N-1,n));
+ for(var i=0;i<N;i++){$("p"+i).classList.toggle("on",i===cur);dots.children[i].classList.toggle("on",i===cur)}
+ $("pp").style.visibility=cur?"visible":"hidden";$("pn").style.visibility=cur<N-1?"visible":"hidden";window.scrollTo(0,0)}
+dots.onclick=function(e){if(e.target.dataset.p!==undefined)page(+e.target.dataset.p)};
+$("pp").onclick=function(){page(cur-1)};$("pn").onclick=function(){page(cur+1)};
+page(0);
+</script>
+</body>
+</html>
