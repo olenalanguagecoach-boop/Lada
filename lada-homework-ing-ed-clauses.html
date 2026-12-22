@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summit &amp; Pines homework: -ing and -ed clauses</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f6;--card:#fff;--ink:#17303d;--line:#b9cbd4;--pine:#1f5c4d;--on:#fff;--ok:#d5efdc;--no:#f8d7d3}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c23;--card:#182a33;--ink:#e6eef2;--line:#3a5563;--pine:#7cc4ad;--on:#0f1c23;--ok:#1f4a30;--no:#5a2a28}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header svg{width:100%;height:70px;fill:var(--pine)}
+h1{font:700 1.4rem Georgia,serif;margin:8px 0}
+h2{font-size:1.1rem}
+.q{background:var(--card);border-left:4px solid var(--line);padding:10px 14px;margin:10px 0}
+input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 8px;width:11em;max-width:100%}
+label{display:block;padding:3px 6px;border-radius:4px}
+.ok{background:var(--ok)!important}.no{background:var(--no)!important}
+button{font:inherit;background:var(--pine);color:var(--on);border:0;border-radius:6px;padding:8px 14px;margin:4px 4px 4px 0;cursor:pointer}
+.dot{width:14px;height:14px;padding:0;border-radius:50%;opacity:.35}.dot.on{opacity:1}
+.bank{border:1px dashed var(--pine);padding:8px 12px}
+section{display:none}section.on{display:block}
+.ans{font-weight:600;color:var(--pine)}
+</style></head><body><main>
+<header><svg viewBox="0 0 640 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70L130 18l70 32L330 4l110 50 80-30 120 46z"/></svg>
+</header>
+<nav id="dots"></nav>
+<div id="pages"></div>
+<button onclick="check()">Check</button><button onclick="reveal()">Reveal</button><button onclick="reset()">Reset</button>
+<p id="score" aria-live="polite"></p>
+<button onclick="go(cur-1)">Back</button><button onclick="go(cur+1)">Next</button>
+</main>
+<script>
+const P=[
+{t:"1. Vocabulary",i:"Complete the sentences with a phrase from the box.",bank:["uphill","took advantage of","board","scenery","made their way","heavy snowfall","line","formed a queue"],q:[
+["After last night’s ___, the slopes were covered in fresh powder.","heavy snowfall"],
+["Hundreds of pine trees ___ the road to the resort.","line"],
+["By 9 a.m. the skiers had ___ at the main ski lift.","formed a queue"],
+["Please have your pass ready before you ___ the lift.","board"],
+["The lift carries guests ___ to the panorama café.","uphill"],
+["Our photographer captured the beautiful ___ from the summit.","scenery"],
+["We ___ the sunny weather and filmed a promo video.","took advantage of"],
+["After the press briefing, the journalists ___ to the restaurant.","made their way"]]},
+{t:"2. -ing or -ed clauses",i:"Write the correct form of the verb in brackets.",q:[
+["The man ___ (wear) the red jacket is our head instructor.","wearing"],
+["Tickets ___ (sell) online are cheaper.","sold"],
+["The guests ___ (wait) at the bottom of the lift are from Poland.","waiting"],
+["The road ___ (block) by snow will reopen at noon.","blocked"],
+["We need someone ___ (speak) German at the information desk.","speaking"],
+["The article ___ (publish) last week mentioned our resort.","published"],
+["The path ___ (lead) to the viewpoint is very popular.","leading"],
+["The equipment ___ (damage) in the storm has been replaced.","damaged"]]},
+{t:"3. Adjectives ending in -ed/-ing",i:"Choose one answer for each item.",q:[
+["The view from the summit was ___.","amazing",["amazed","amazing"]],
+["Our guests were ___ with the long queue.","annoyed",["annoyed","annoying"]],
+["The safety briefing was a bit ___, so we made it shorter.","boring",["bored","boring"]],
+["The parents were ___ when they heard about the accident.","worried",["worrying","worried"]],
+["Which sentence is correct?","The woman talking to Tom is a travel blogger.",["The woman is talking to Tom is a travel blogger.","The woman talked to Tom is a travel blogger.","The woman talking to Tom is a travel blogger."]],
+["Which sentence is correct?","The boy injured on the slope is feeling better.",["The boy injuring on the slope is feeling better.","The boy injured on the slope is feeling better.","The boy was injured on the slope is feeling better."]]]},
+{t:"4. More vocabulary",i:"Complete the sentences with a word or phrase from the box. Change the form if necessary.",bank:["get on well","scenery","contain","come to your senses","come around"],q:[
+["The welcome pack ___ a map, a lift pass and a voucher.","contains"],
+["The boy injured on the slope ___ after a few seconds and asked for his mum.","came around|came round"],
+["The manager wanted to open the slope during the storm, but he finally ___ and cancelled the plan.","came to his senses"],
+["Our new PR assistant and the journalists ___. They chat like old friends.","get on well"],
+["Guests love posting photos of the mountain ___.","scenery"]]}];
+let cur=0;const $=s=>document.querySelector(s),sec=()=>document.querySelectorAll("section");
+P.forEach((p,n)=>{let h=`<h2>${p.t}</h2><p>${p.i}</p>`+(p.bank?`<p class="bank">${p.bank.join(" / ")}</p>`:"");
+p.q.forEach((q,k)=>{h+=`<div class="q" data-a="${q[1]}">${k+1}. `+(q[2]?q[0]+q[2].map(o=>`<label><input type="radio" name="p${n}q${k}" value="${o}"> ${o}</label>`).join(""):q[0].replace("___",'<input type="text" autocomplete="off" autocapitalize="off" aria-label="answer">'))+`</div>`});
+$("#pages").innerHTML+=`<section>${h}</section>`;
+$("#dots").innerHTML+=`<button class="dot" onclick="go(${n})" aria-label="Page ${n+1}"></button>`});
+function go(n){cur=Math.max(0,Math.min(P.length-1,n));sec().forEach((s,i)=>s.classList.toggle("on",i==cur));document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("on",i==cur));$("#score").textContent=""}
+const items=()=>sec()[cur].querySelectorAll(".q"),norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+function clean(q){q.classList.remove("ok","no");q.querySelectorAll(".ans").forEach(e=>e.remove())}
+function check(){let n=0;items().forEach(q=>{clean(q);const e=q.querySelector("input[type=text]")||q.querySelector("input:checked");const ok=e&&q.dataset.a.split("|").some(a=>norm(e.value)==norm(a));q.classList.add(ok?"ok":"no");if(ok)n++});$("#score").textContent=`Score: ${n} / ${items().length}`}
+function reveal(){items().forEach(q=>{clean(q);q.insertAdjacentHTML("beforeend",`<div class="ans">Answer: ${q.dataset.a.split("|").join(" / ")}</div>`)})}
+function reset(){items().forEach(q=>{clean(q);q.querySelectorAll("input").forEach(i=>i.type=="text"?i.value="":i.checked=false)});$("#score").textContent=""}
+go(0);
+</script></body></html>
