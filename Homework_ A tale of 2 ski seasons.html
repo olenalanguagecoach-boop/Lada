@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homework: A tale of 2 ski seasons</title>
+<meta name="claude:search" content="Self-study English vocabulary homework about ski seasons. Flip flashcards with audio and Ukrainian translations, then complete two sets of clickable exercises with instant checking.">
+<style>
+:root{--bg:#eaf2f8;--card:#fff;--ink:#14324a;--line:#b9cfe0;--accent:#1d5f8f;--on:#fff;--ok:#1f7a4d;--no:#b23a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f2d;--card:#18304a;--ink:#e6f1fa;--line:#355673;--accent:#8ccbf2;--on:#0f1f2d;--ok:#6fd3a0;--no:#ff9b9b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1f2d;--card:#18304a;--ink:#e6f1fa;--line:#355673;--accent:#8ccbf2;--on:#0f1f2d;--ok:#6fd3a0;--no:#ff9b9b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 40px}
+h1{font:700 1.8rem/1.2 Georgia,serif;margin:0 0 14px;border-bottom:4px solid var(--accent);padding-bottom:10px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent)}
+button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:200px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;cursor:pointer;text-align:left}
+.fc b{font:700 1.35rem Georgia,serif}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
+.q p{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.right{border:2px solid var(--ok)}.wrong{border:2px solid var(--no)}
+.gap{min-width:120px;border-style:dashed;padding:2px 8px}
+.bank{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+h2{font:700 1.2rem Georgia,serif;margin:24px 0 8px}
+.score{margin-left:10px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Homework: A tale of 2 ski seasons</h1>
+<nav id="nav"></nav>
+<div id="page"></div>
+</main>
+<script>
+// word, definition, Ukrainian, card example, gap sentence (___ = answer)
+const S=[[
+["postpone","to move an event to a later time","відкладати","The resort had to postpone its opening.","We may have to ___ the competition until February."],
+["run","a marked route for skiing","лижна траса","This run is too difficult for beginners.","This is the longest ___ at our resort."],
+["bare","not covered by anything","голий, непокритий","Most of the slopes are still bare.","There’s no snow, so the hillside is completely ___."],
+["mild","not very cold","м’який, теплий","We’ve had an unusually mild December.","It’s too ___ today to make artificial snow."],
+["elevation","height above sea level","висота над рівнем моря","There is more snow at a higher elevation.","The hotel stands at a high ___ above sea level."],
+["precipitation","rain, snow or hail that falls from the sky","опади","Heavy precipitation is expected this weekend.","The forecast shows little ___, so we expect no new snow or rain."],
+["pile up","to increase and form a large amount","накопичуватися","Snow began to pile up outside the hotel.","If the snow continues to ___, we’ll need to clear the car park."],
+["make up for","to reduce the bad effect of something","компенсувати, надолужити","A busy February can make up for a slow start.","Extra night skiing helped to ___ the days we lost."],
+["pent-up demand","a strong wish to buy or do something that has had to wait","відкладений попит","The first snowfall released weeks of pent-up demand.","After a month without snow, there was a lot of ___ for lift passes."],
+["come roaring back","to recover quickly and strongly","стрімко відновитися","Business came roaring back after the snow arrived.","We hope bookings will ___ after the quiet November."],
+["account for","to form a particular part of a total","становити (частку)","Holiday visitors account for a quarter of our income.","Winter sales ___ most of the shop’s income."]
+],[
+["cause problems","to create difficulties","спричиняти проблеми","Icy roads can cause problems for guests.","Black ice can ___ for drivers."],
+["go above and beyond","to do more than is expected","робити більше, ніж вимагається","Lada went above and beyond to help a lost guest.","Our staff always ___ to help guests."],
+["knock out","to make someone fall asleep or become unconscious","вирубити, звалити з ніг","A full day of skiing completely knocked me out.","A double shift in the cold will completely ___ the new instructor."],
+["frosty","very cold, with a thin layer of ice on surfaces","морозний","It was a bright, frosty morning.","It was a ___ morning and the car windows were white."],
+["it’s hardly surprising","it is what you would expect","не дивно, що…","It’s hardly surprising that guests are tired.","The lifts are closed, so ___ that guests are annoyed."]
+]];
+const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+function say(t){if(!window.speechSynthesis)return alertNo();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)}
+function alertNo(){document.querySelector("nav").after($("p","","Audio is not available in this browser."))}
+function cards(set){const g=$("div","grid");set.forEach(w=>{
+ const c=$("div","fc");let back=false;c.tabIndex=0;
+ const draw=()=>{c.textContent="";const d=$("div");
+  if(back){d.append($("p","",w[1]),$("p","",w[2]),$("i","",w[3]))}else d.append($("b","",w[0]));
+  const s=$("button","",back?"🔊 Example":"🔊 Word");s.onclick=e=>{e.stopPropagation();say(back?w[3]:w[0])};
+  c.append(d,s)};
+ const flip=()=>{back=!back;draw()};c.onclick=flip;
+ c.onkeydown=e=>{if(e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flip()}};
+ draw();g.append(c)});return g}
+function controls(box,items,redo){const b=$("button","on","Check"),r=$("button","","Try again"),s=$("span","score");
+ b.onclick=()=>{let n=0;items.forEach(i=>{const ok=i.value()===i.answer;n+=ok;i.el.classList.remove("right","wrong");i.el.classList.add(ok?"right":"wrong");i.mark.textContent=ok?" ✓":" ✗"});s.textContent=n+" / "+items.length};
+ r.onclick=redo;box.append(b," ",r,s)}
+function choose(set){const box=$("div");const draw=()=>{box.textContent="";box.append($("h2","","Exercise 1. Choose the word for each definition"));
+ const items=mix(set).map(w=>{const q=$("div","q"),p=$("p","",w[1]),mark=$("b"),o=$("div","opts");let v="";p.append(mark);
+  mix([w,...mix(set.filter(x=>x!==w)).slice(0,3)]).forEach(x=>{const b=$("button","",x[0]);b.onclick=()=>{v=x[0];[...o.children].forEach(k=>k.classList.toggle("on",k===b));q.classList.remove("right","wrong");mark.textContent=""};o.append(b)});
+  q.append(p,o);box.append(q);return{el:q,mark,answer:w[0],value:()=>v}});
+ controls(box,items,draw)};draw();return box}
+function gaps(set){const box=$("div");const draw=()=>{box.textContent="";let pick="";
+ box.append($("h2","","Exercise 2. Fill the gaps"),$("p","","Click a word, then click a gap. Click a filled gap to empty it."));
+ const bank=$("div","bank"),chips={};box.append(bank);
+ mix(set).forEach(w=>{const b=$("button","",w[0]);chips[w[0]]=b;b.onclick=()=>{pick=w[0];[...bank.children].forEach(k=>k.classList.toggle("on",k===b))};bank.append(b)});
+ const items=mix(set).map(w=>{const q=$("div","q"),[a,z]=w[4].split("___"),g=$("button","gap","\u00a0"),mark=$("b");let v="";
+  g.setAttribute("aria-label","gap");
+  g.onclick=()=>{if(v){chips[v].hidden=false;v="";g.textContent="\u00a0"}if(pick){v=pick;g.textContent=v;chips[v].hidden=true;chips[v].classList.remove("on");pick=""}q.classList.remove("right","wrong");mark.textContent=""};
+  q.append(a,g,z,mark);box.append(q);return{el:q,mark,answer:w[0],value:()=>v}});
+ controls(box,items,draw)};draw();return box}
+const tabs=[["1. Cards: set 1",()=>cards(S[0])],["2. Practice: set 1",()=>{const d=$("div");d.append(choose(S[0]),gaps(S[0]));return d}],["3. Cards: set 2",()=>cards(S[1])],["4. Practice: set 2",()=>{const d=$("div");d.append(choose(S[1]),gaps(S[1]));return d}]];
+const pages=[],nav=document.getElementById("nav"),page=document.getElementById("page");
+tabs.forEach(([n,make],i)=>{const b=$("button","",n);b.onclick=()=>{pages[i]=pages[i]||make();page.textContent="";page.append(pages[i]);[...nav.children].forEach(k=>k.classList.toggle("on",k===b));scrollTo(0,0)};nav.append(b)});
+nav.firstChild.click();
+</script>
+</body>
+</html>
